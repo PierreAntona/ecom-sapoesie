@@ -1,0 +1,61 @@
+title: Accueil
+description: >-
+  Illustrations chrétiennes faites main : des tirages d'art, stickers et marque-pages colorés et
+  doux pour égayer ton intérieur et t'inviter à communier avec Jésus.
+sections:
+  - discriminant: hero
+    value:
+      variant: arch
+      eyebrow: Couleur, douceur, joie… faites à la main et avec foi.
+      title: Une touche de couleur et de *douceur*, ça te dit ?
+      text: >-
+        Des œuvres, confectionnées avec amour, pour égayer ton intérieur et t'inviter à communier
+        avec Jésus.
+      cta:
+        label: Découvrir
+        href: /products
+      image:
+        src: /images/pages/accueil-hero.jpg
+        alt: Mains peignant des oranges à l'aquarelle, une palette de couleurs posée à côté
+  - discriminant: categories
+    value:
+      eyebrow: La boutique
+      title: Que cherches-tu *aujourd’hui* ?
+  - discriminant: productGrid
+    value:
+      eyebrow: Coups de cœur
+      title: Mes *créations*
+      source: featured
+      limit: 8
+      layout: carousel
+      cta:
+        label: En voir plus
+        href: /products
+  - discriminant: textImage
+    value:
+      eyebrow: Bienvenue dans mon univers !
+      title: Des œuvres faites avec *amour* et attention
+      body: >-
+        Je te propose des œuvres faites avec amour et attention, portant l'empreinte que Dieu a mise
+        en moi.
+
+
+        J'espère que tu y trouveras un bout d'espérance et de lumière à offrir ou… à garder pour
+        soi.
+      image:
+        src: /images/pages/accueil-bienvenue.jpg
+        alt: Sasa souriante, lisant un livre dans un café aux murs fleuris
+      imagePosition: left
+      cta:
+        label: Qui suis-je ?
+        href: /a-propos
+  - discriminant: productGrid
+    value:
+      eyebrow: Nouveautés
+      title: Fraîchement *sorties de l’atelier*
+      source: latest
+      limit: 4
+      layout: grid
+      cta:
+        label: Toute la boutique
+        href: /products

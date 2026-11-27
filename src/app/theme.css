@@ -1,0 +1,37 @@
+/*
+ * ─── THÈME DE LA BOUTIQUE ────────────────────────────────────
+ * Seul fichier de style à modifier pour décliner le site sur un autre projet.
+ * Les composants n'utilisent QUE ces tokens (bg-background, text-accent,
+ * font-serif, rounded-card…), jamais de couleurs en dur.
+ * Les polices sont chargées dans src/app/fonts.ts.
+ *
+ * Accessibilité (WCAG AA) — à revérifier si on change les couleurs :
+ *  - texte (foreground, muted) sur background : ≥ 4.5:1
+ *  - control-border (bordures de champs/boutons) sur background : ≥ 3:1
+ */
+@theme {
+  /* Couleurs — palette SaPoésie */
+  --color-background: #fff6e6; /* crème */
+  --color-surface: #fffaf2; /* cartes, panneaux */
+  --color-foreground: #103940; /* texte principal — 11.6:1 */
+  --color-muted: #103940bf; /* texte secondaire — 5.6:1 */
+  --color-accent: #103940; /* boutons, liens */
+  --color-accent-foreground: #fff6e6;
+  --color-secondary: #beadc8; /* lilas (texte foncé dessus : 5.9:1) */
+  --color-highlight: #ffd2c7; /* pêche */
+  --color-border: #10394033; /* séparateurs décoratifs */
+  --color-control-border: #10394099; /* bordures de contrôles — 3.6:1 */
+  --color-danger: #b42318; /* 6.1:1 */
+
+  /* Typo (variables définies par next/font dans fonts.ts) */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+  --font-display: var(--font-display-face), var(--font-heading), serif;
+
+  /* Formes */
+  --radius-card: 1rem;
+  --radius-button: 999px;
+
+  /* Mise en page */
+  --container-site: 80rem;
+}

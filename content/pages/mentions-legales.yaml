@@ -1,0 +1,56 @@
+title: Mentions légales
+description: Mentions légales du site SaPoésie.
+sections:
+  - discriminant: text
+    value:
+      title: Mentions légales
+      body: >-
+        ## Éditeur du site
+
+
+        - EI Sarindra RATSIMBARISON, nom commercial « SaPoésie »
+
+        - SIREN : 915 213 318
+
+        - Adresse : 9 square du Colombier, 35000 Rennes
+
+        - Email : [team.sapoesie@outlook.com](mailto:team.sapoesie@outlook.com)
+
+        - Directrice de la publication : Sarindra Ratsimbarison
+
+        - TVA non applicable, art. 293 B du CGI
+
+
+        ## Hébergement
+
+
+        Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis —
+        [vercel.com](https://vercel.com)
+
+
+        ## Paiement
+
+
+        Les paiements sont traités par Stripe Payments Europe Ltd. Aucune donnée bancaire n'est
+        stockée par SaPoésie.
+
+
+        ## Données personnelles
+
+
+        Les données collectées lors d'une commande (nom, adresse, email) servent uniquement à son
+        traitement et à sa livraison. Voir l'article 12 des [conditions générales de
+        vente](/conditions-generales-de-vente) pour l'exercice de tes droits.
+
+
+        Ce site n'utilise pas de cookies publicitaires ni de traceurs. Le panier est enregistré
+        uniquement dans ton navigateur.
+
+
+        ## Propriété intellectuelle
+
+
+        L'ensemble des illustrations, textes et visuels de ce site sont la propriété de SaPoésie et
+        ne peuvent être reproduits sans autorisation écrite.
+      layout: default
+      toc: false

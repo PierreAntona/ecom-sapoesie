@@ -1,0 +1,35 @@
+name: SaPoésie
+announcement: Hello, contente de te voir !
+description: >-
+  Illustrations chrétiennes faites main avec amour : des tirages d'art colorés et doux pour égayer
+  ton intérieur et t'inviter à communier avec Jésus.
+contactEmail: team.sapoesie@outlook.com
+socials:
+  - label: Instagram
+    href: https://www.instagram.com/sasa_illustre_cree
+mainNav:
+  - label: Ma boutique
+    href: /products
+  - label: À propos de moi
+    href: /a-propos
+  - label: Mon Instagram
+    href: https://www.instagram.com/sasa_illustre_cree
+footerNav:
+  - label: Ma boutique
+    href: /products
+  - label: À propos de moi
+    href: /a-propos
+  - label: Conditions générales de vente
+    href: /conditions-generales-de-vente
+  - label: Mentions légales
+    href: /mentions-legales
+shippingRates:
+  - label: Lettre suivie
+    price: 4.5
+    minDays: 3
+    maxDays: 5
+  - label: Colissimo
+    price: 7.9
+    freeAbove: 60
+    minDays: 2
+    maxDays: 4

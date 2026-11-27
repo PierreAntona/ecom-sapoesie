@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { getContent, variantId } from "@/lib/content";
+import { validateContent } from "@/lib/content-validation";
+
+describe("contenu (content/, édité via Keystatic)", async () => {
+  const content = await getContent();
+
+  it("est cohérent : images présentes, catégories et collections existantes, prix valides…", () => {
+    expect(validateContent(content)).toEqual([]);
+  });
+
+  it("contient tout le catalogue migré", () => {
+    expect(content.products.length).toBeGreaterThanOrEqual(85);
+    expect(content.categories.map((c) => c.slug)).toEqual(expect.arrayContaining(["illustrations", "stickers", "marque-pages", "livres"]));
+  });
+
+  it("trie les produits du plus récent au plus ancien", () => {
+    const dates = content.products.map((p) => p.publishedAt);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it("hérite des blocs d'informations de la catégorie", () => {
+    const p = content.products.find((x) => x.slug === "psaume-23");
+    expect(p?.details.map((d) => d.title)).toEqual(["Caractéristiques", "Livraison"]);
+  });
+
+  it("dérive des identifiants de déclinaison stables", () => {
+    expect(variantId("A4")).toBe("a4");
+    expect(variantId("")).toBe("unique");
+    expect(variantId("Taille L")).toBe("taille-l");
+  });
+});

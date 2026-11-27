@@ -1,0 +1,147 @@
+title: À propos de moi
+description: >-
+  Sarindra, alias Sasa : illustratrice et artiste chrétienne, originaire de Madagascar et basée en
+  France. Découvre l'histoire de SaPoésie.
+sections:
+  - discriminant: hero
+    value:
+      variant: editorial
+      eyebrow: À propos de moi
+      title: Derrière chaque illustration, une inspiration, une intention et beaucoup de *cœur*
+      text: Le mien, et celui de Dieu.
+      image:
+        src: /images/pages/a-propos/atelier.jpg
+        alt: Sasa dessinant à son bureau, entourée de feutres, de carnets et de ses illustrations
+  - discriminant: textImage
+    value:
+      eyebrow: Qui je suis
+      title: Moi, c’est Sarindra… mais pour toi, ce sera *Sasa*
+      body: >-
+        C’est comme ça que les intimes m’appellent. Je suis illustratrice et artiste chrétienne.
+
+
+        Créer a toujours fait partie de moi : c’est mon second langage, un langage d’amour. Curieuse
+        et sensible, j’en parle plusieurs dialectes.
+
+
+        Dans chacune de mes œuvres, je dépose mon cœur et surtout l’empreinte que le Seigneur a
+        placée en moi. Créer, pour moi, c’est répondre à un appel, avec humilité et intention.
+      highlights:
+        - label: Originaire de
+          value: Madagascar
+        - label: Basée en
+          value: France
+        - label: Mes langages
+          value: Dessin, peinture, écriture, sculpture
+      image:
+        src: /images/pages/a-propos/dessin.jpg
+        alt: Gros plan sur la main de Sasa traçant une illustration aux crayons de couleur
+      imagePosition: left
+  - discriminant: productGrid
+    value:
+      eyebrow: Mon univers créatif
+      title: Doux, poétique, et *plein d’espoir*
+      body: >-
+        Mes couleurs sont souvent pastels, parfois vives, parfois plus délicates. Mon style est
+        volontairement enfantin mais toujours intentionnel : la foi d’un enfant.
+
+
+        **Ma signature : les fleurs**, symboles d’éclosion, de floraison, de douceur et de moisson.
+        (Il y a une histoire derrière, peut-être que j’aurai le temps de te la raconter autour d’un
+        thé ou d’un café ?)
+
+
+        Chaque création est pensée pour transmettre de la douceur, de la joie et une bonne dose
+        d’espoir afin d’illuminer ta journée et ton intérieur.
+      source: selection
+      products:
+        - le-bouquet
+        - pas-a-pas
+        - les-premices
+        - orange-et-joie
+      limit: 4
+      layout: mosaic
+      cta:
+        label: Découvrir les créations
+        href: /products
+  - discriminant: quote
+    value:
+      quote: >-
+        Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des
+        hommes.
+      cite: Colossiens 3:23
+      variant: band
+  - discriminant: text
+    value:
+      eyebrow: Mon histoire
+      title: La naissance de *SaPoésie*
+      lead: >-
+        Quand j’ai rencontré Jésus, une évidence s’est imposée : témoigner de mon amour pour Lui à
+        travers la création, comme on le ferait en chantant ou en parlant.
+      body: >-
+        L’amour est fait pour être partagé, n’est-ce pas ? C’est pourquoi est né SaPoésie : un
+        univers de créations inspirées, réalisées avec intention et cœur. Je suis profondément
+        convaincue que c’est en donnant que l’on reçoit le plus.
+
+
+        Dans la Bible, Dieu nous rappelle Son désir de demeurer parmi nous et de garder Sa Parole
+        près de nos cœurs. À travers mes créations, la Parole vivante s’invite chez vous et en vous
+        : comme un rappel doux et constant, une invitation à contempler Dieu au quotidien.
+
+
+        Mes illustrations et leurs supports de diffusion sont ainsi pensés pour rappeler la Parole
+        de Dieu (Son amour, Son cœur), nourrir l’âme et inviter à Sa présence, jour après jour.
+      layout: split
+      toc: false
+  - discriminant: offers
+    value:
+      eyebrow: Ce que je propose
+      title: Une présence, un rappel, une *invitation*
+      intro: >-
+        Chaque pièce est pensée comme une invitation à la contemplation, à garder précieusement ou à
+        offrir.
+      items:
+        - title: Des œuvres *déjà existantes*
+          text: Des illustrations et œuvres prêtes à trouver leur place chez toi.
+          image:
+            src: /images/pages/a-propos/illustrations.jpg
+            alt: Sasa souriante, tenant contre elle deux de ses illustrations imprimées
+          cta:
+            label: Voir la boutique
+            href: /products
+        - title: Des créations *personnalisées*
+          text: >-
+            Des créations réalisées à partir de mon univers artistique, à garder précieusement ou à
+            offrir.
+          image:
+            src: /images/pages/a-propos/peinture.jpg
+            alt: Sasa peignant de petites pièces à la main dans son atelier
+          cta:
+            label: Me parler de ton projet
+            href: mailto:team.sapoesie@outlook.com?subject=Cr%C3%A9ation%20personnalis%C3%A9e
+  - discriminant: manifesto
+    value:
+      eyebrow: Pourquoi « SaPoésie » ?
+      statement: Parce qu’avant d’être mon œuvre, ma création, c’est *celle de Dieu*.
+      text: Une lettre d’amour, un poème de Son cœur au tien. Moi, je ne suis qu’un instrument.
+      signature: Sasa
+      valuesTitle: Les valeurs du projet
+      values:
+        - icon: sparkle
+          label: Authenticité
+        - icon: pencil
+          label: Fait main
+        - icon: dove
+          label: Pour la gloire de Dieu
+  - discriminant: cta
+    value:
+      title: Et maintenant… *bienvenue*
+      text: >-
+        Si mon univers te parle, sois la bienvenue. Prends le temps de découvrir les créations, de
+        te laisser toucher, et peut-être d’emporter avec toi un peu de cette douceur.
+      cta:
+        label: Découvrir les créations
+        href: /products
+      secondaryCta:
+        label: Me suivre sur Instagram
+        href: https://www.instagram.com/sasa_illustre_cree

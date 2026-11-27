@@ -1,0 +1,32 @@
+---
+title: Le bouquet
+published: true
+featured: false
+category: illustrations
+collections:
+  - des-filles-et-des-fleurs
+excerpt: Illustration digitale, une ode à la féminité.
+images:
+  - src: /images/products/le-bouquet/1.jpg
+    alt: Le bouquet
+  - src: /images/products/le-bouquet/2.jpg
+    alt: Le bouquet — visuel 2
+optionName: Format
+variants:
+  - label: A5
+    price: 8.5
+    available: true
+    shippingNote: Expédition sous 7 à 10 jours
+  - label: A4
+    price: 12.5
+    available: true
+    shippingNote: Expédition sous 7 à 10 jours
+  - label: A3
+    price: 18.5
+    available: true
+    shippingNote: Expédition sous 15 à 20 jours
+details: []
+shippingIncluded: false
+publishedAt: "2026-04-24"
+---
+Illustration digitale, une ode à la féminité, imprimée avec soin sur un papier texturé de qualité. La texture apporte du caractère et de la profondeur à l’illustration, tout en sublimant les détails pour un résultat à la fois élégant et authentique.
