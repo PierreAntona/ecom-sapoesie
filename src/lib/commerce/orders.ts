@@ -14,7 +14,7 @@ export type OrderSummary = {
   createdAt: string;
   customer: { name: string; email: string; phone: string };
   shippingAddress: { name: string; line1: string; line2: string; postalCode: string; city: string; country: string };
-  items: { title: string; variantLabel: string; unitPrice: number; quantity: number }[];
+  items: { title: string; variantLabel: string; unitPrice: number; quantity: number; image?: string }[];
   totals: { subtotal: number; shipping: number; discount: number; total: number };
   shippingMethod: string;
   stripePaymentIntentId: string;
@@ -54,6 +54,7 @@ export function toOrderSummary(session: Stripe.Checkout.Session): OrderSummary {
         variantLabel: product?.metadata?.variantLabel ?? "",
         unitPrice: fromCents(li.price?.unit_amount),
         quantity: li.quantity ?? 1,
+        image: product?.images?.[0],
       };
     }),
     totals: {
