@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
   return (
-    <html lang={siteConfig.lang} className={fontVariables}>
+    <html lang={siteConfig.lang} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <SiteChrome settings={settings}>{children}</SiteChrome>
       </body>

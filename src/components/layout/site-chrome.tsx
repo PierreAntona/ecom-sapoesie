@@ -3,6 +3,7 @@ import type { Settings } from "@/lib/types";
 import { CartAnnouncer, CartDrawer } from "../cart/cart-drawer";
 import { Footer } from "./footer";
 import { Header } from "./header";
+import { ScrollToTop } from "./scroll-to-top";
 
 /** Habillage commun : lien d'évitement, header, contenu, footer, panier. */
 export function SiteChrome({ settings, children }: { settings: Settings; children: ReactNode }) {
@@ -22,6 +23,7 @@ export function SiteChrome({ settings, children }: { settings: Settings; childre
       <Footer settings={settings} />
       <CartDrawer />
       <CartAnnouncer />
+      <ScrollToTop />
     </>
   );
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Page introuvable", robots: { index: 
 export default async function GlobalNotFound() {
   const settings = await getSettings();
   return (
-    <html lang={siteConfig.lang} className={fontVariables}>
+    <html lang={siteConfig.lang} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <SiteChrome settings={settings}>
           <div className="container-site py-16 text-center md:py-24">

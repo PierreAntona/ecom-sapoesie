@@ -118,7 +118,7 @@ sections:
             alt: Sasa peignant de petites pièces à la main dans son atelier
           cta:
             label: Me parler de ton projet
-            href: mailto:team.sapoesie@outlook.com?subject=Cr%C3%A9ation%20personnalis%C3%A9e
+            href: mailto:ratsimbarisonsarindra@gmail.com?subject=Cr%C3%A9ation%20personnalis%C3%A9e
   - discriminant: manifesto
     value:
       eyebrow: Pourquoi « SaPoésie » ?
@@ -144,4 +144,4 @@ sections:
         href: /products
       secondaryCta:
         label: Me suivre sur Instagram
-        href: https://www.instagram.com/sasa_illustre_cree
+        href: https://www.instagram.com/sa.poesie_
