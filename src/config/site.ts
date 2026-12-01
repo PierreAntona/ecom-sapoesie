@@ -1,15 +1,29 @@
 /**
  * Configuration "technique" de la boutique : devise, locale, pays livrés,
  * routes… Le contenu éditorial (produits, pages, menus, livraison) est dans
- * src/content/.
+ * content/ (admin /keystatic).
  *
  * 👉 Pour dupliquer la boutique : voir docs/DUPLICATION.md.
  */
 
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+/**
+ * URL publique du site, utilisée pour les liens absolus (emails, images
+ * envoyées à Stripe, partage, sitemap). Par ordre de priorité :
+ *  1. NEXT_PUBLIC_SITE_URL (à définir pour la production : https://www.sapoesie.fr)
+ *  2. sur une preview Vercel : l'adresse stable de la branche
+ *     (…-git-<branche>-….vercel.app), et non celle du déploiement, qui change à chaque push
+ *  3. le domaine de production Vercel, sinon localhost
+ */
+function resolveSiteUrl() {
+  const env = process.env;
+  const vercelHost =
+    env.VERCEL_ENV === "preview" && env.VERCEL_BRANCH_URL ? env.VERCEL_BRANCH_URL : env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+  return url.trim().replace(/\/+$/, ""); // jamais de slash final (évite les « //images »)
+}
+
 export const siteConfig = {
-  /** URL publique (sans slash final) : NEXT_PUBLIC_SITE_URL, sinon le domaine Vercel. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
+  url: resolveSiteUrl(),
   locale: "fr-FR",
   /** Langue HTML + langue de la page Stripe Checkout. */
   lang: "fr" as const,
