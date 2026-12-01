@@ -15,6 +15,15 @@ describe("checkout", async () => {
     expect(subtotal).toBeCloseTo(variant.price * 2);
   });
 
+  it("envoie à Stripe des images en https depuis le site du client", async () => {
+    const origin = "https://ecom-sapoesie-git-refonte-boutique-x.vercel.app";
+    const { lineItems } = await buildLineItems({ lines: [{ slug: product.slug, variantId: variant.id, quantity: 1 }] }, origin);
+    expect(lineItems[0].price_data?.product_data?.images?.[0]).toBe(encodeURI(`${origin}${product.images[0].src}`));
+    // En local (http), Stripe ne peut pas télécharger l'image : on n'en envoie pas
+    const local = await buildLineItems({ lines: [{ slug: product.slug, variantId: variant.id, quantity: 1 }] }, "http://localhost:3000");
+    expect(local.lineItems[0].price_data?.product_data?.images).toBeUndefined();
+  });
+
   it("gère les produits à choix unique", async () => {
     const single = products.find((p) => p.variants.length === 1 && !p.variants[0].label)!;
     const { lineItems } = await buildLineItems({ lines: [{ slug: single.slug, variantId: "unique", quantity: 1 }] });

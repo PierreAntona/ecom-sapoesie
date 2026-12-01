@@ -24,8 +24,12 @@ export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>;
 /** Erreur affichable au client (produit retiré, indisponible…). */
 export class CheckoutError extends Error {}
 
-/** Construit les lignes Stripe. Les prix viennent TOUJOURS du catalogue, jamais du navigateur. */
-export async function buildLineItems(req: CheckoutRequest) {
+/**
+ * Construit les lignes Stripe. Les prix viennent TOUJOURS du catalogue, jamais du navigateur.
+ * `baseUrl` sert aux images envoyées à Stripe (puis reprises dans l'email) : on
+ * prend le site sur lequel le client commande, où les fichiers existent forcément.
+ */
+export async function buildLineItems(req: CheckoutRequest, baseUrl: string = siteConfig.url) {
   let subtotal = 0;
   let allShippingIncluded = true;
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
@@ -39,7 +43,7 @@ export async function buildLineItems(req: CheckoutRequest) {
 
     subtotal += variant.price * line.quantity;
     allShippingIncluded &&= product.shippingIncluded;
-    const imageUrl = product.images[0] ? `${siteConfig.url}${product.images[0].src}` : "";
+    const imageUrl = product.images[0] ? `${baseUrl}${product.images[0].src}` : "";
     lineItems.push({
       quantity: line.quantity,
       price_data: {
@@ -84,7 +88,7 @@ export function buildShippingOptions(rates: ShippingRate[], subtotal: number, al
  * ou localhost) : il y est renvoyé après le paiement.
  */
 export async function createCheckoutSession(req: CheckoutRequest, origin: string = siteConfig.url): Promise<string> {
-  const [{ lineItems, subtotal, allShippingIncluded }, settings] = await Promise.all([buildLineItems(req), getSettings()]);
+  const [{ lineItems, subtotal, allShippingIncluded }, settings] = await Promise.all([buildLineItems(req, origin), getSettings()]);
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
