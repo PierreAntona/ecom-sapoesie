@@ -78,22 +78,26 @@ export function buildShippingOptions(rates: ShippingRate[], subtotal: number, al
   });
 }
 
-/** Crée une session Stripe Checkout et renvoie son URL. */
-export async function createCheckoutSession(req: CheckoutRequest): Promise<string> {
+/**
+ * Crée une session Stripe Checkout et renvoie son URL.
+ * `origin` = adresse du site d'où vient le client (production, preview Vercel
+ * ou localhost) : il y est renvoyé après le paiement.
+ */
+export async function createCheckoutSession(req: CheckoutRequest, origin: string = siteConfig.url): Promise<string> {
   const [{ lineItems, subtotal, allShippingIncluded }, settings] = await Promise.all([buildLineItems(req), getSettings()]);
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
     locale: siteConfig.lang,
     line_items: lineItems,
-    // Moyens de paiement : gérés depuis le dashboard Stripe (CB, PayPal, Apple Pay…)
+    // Moyens de paiement : gérés depuis le dashboard Stripe (CB, Apple Pay…)
     shipping_address_collection: { allowed_countries: [...siteConfig.commerce.shippingCountries] },
     shipping_options: buildShippingOptions(settings.shippingRates, subtotal, allShippingIncluded),
     phone_number_collection: { enabled: siteConfig.commerce.collectPhone },
     allow_promotion_codes: true,
     billing_address_collection: "auto",
-    success_url: `${siteConfig.url}${siteConfig.routes.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${siteConfig.url}${siteConfig.routes.cart}`,
+    success_url: `${origin}${siteConfig.routes.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}${siteConfig.routes.cart}`,
   });
 
   if (!session.url) throw new Error("Stripe n'a pas renvoyé d'URL de paiement");

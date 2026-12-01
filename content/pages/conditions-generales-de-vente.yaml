@@ -206,8 +206,8 @@ sections:
         facturés sur la base du tarif en vigueur au moment de la validation de la commande. Le
         paiement est exigible en totalité au moment de la commande, y compris pour les créations
         personnalisées, sauf accord contraire ou conditions spécifiques indiquées. Le règlement peut
-        être effectué via les moyens de paiement proposés sur la boutique en ligne utilisée, soit
-        carte bancaire, PayPal, virement. Le Vendeur ne procède à aucun envoi, traitement ou
+        être effectué via les moyens de paiement proposés sur la page de paiement sécurisée de la
+        boutique (opérée par Stripe), notamment carte bancaire et Apple Pay. Le Vendeur ne procède à aucun envoi, traitement ou
         réalisation avant encaissement complet du paiement. En cas de refus de la transaction par
         l'établissement bancaire ou la plateforme de paiement, la commande est automatiquement
         annulée et ne donne lieu à aucun engagement de la part du Vendeur. Par ailleurs, la
@@ -492,6 +492,6 @@ sections:
         - Email : [ratsimbarisonsarindra@gmail.com](mailto:ratsimbarisonsarindra@gmail.com)
 
 
-        En vigueur au 19/02/2026.
+        En vigueur au 01/12/2026.
       layout: default
       toc: true

@@ -67,7 +67,7 @@ devraient tenir dans le crédit inclus (à surveiller dans *Usage* le premier mo
 0. **Admin en production** : compte GitHub pour Sasa + app GitHub Keystatic (procédure
    guidée, cf. docs/CONTENU.md « Mettre en place l'accès »).
 
-1. **Stripe** : clés test dans `.env.local`, activer CB / PayPal / Apple Pay / Google Pay
+1. **Stripe** : clés test dans `.env.local`, activer CB / Apple Pay / Google Pay (PayPal non disponible sur ce compte)
    (*Settings → Payment methods*), activer les reçus email (*Settings → Emails*).
 2. `pnpm dev` + `pnpm stripe:listen`, puis une commande test complète.
 3. **Resend** : vérifier le domaine `sapoesie.fr` (DNS), puis `EMAIL_FROM` / `EMAIL_SHOP_OWNER`.
