@@ -8,7 +8,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem; /* ancres non masquées par le header collant */
+    /* Hauteur du header collant, mesurée en direct (HeaderHeight) ; valeur de repli ici */
+    --header-height: 5rem;
+    /* Les ancres (#article-3…) s'arrêtent juste sous le header, avec un peu d'air */
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {

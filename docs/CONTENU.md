@@ -75,6 +75,21 @@ Chaque page est une pile de **sections** (bouton *Add*, glisser-déposer pour r�
 
 Dans les titres, `*un mot*` s'affiche en italique (accent typographique).
 
+## Référencement et partage
+
+Chaque page génère automatiquement son titre (« Nom de la page | SaPoésie »), sa
+description, son adresse canonique et son image de partage (réseaux sociaux, WhatsApp…) :
+
+| Page | Description | Image de partage |
+| --- | --- | --- |
+| Accueil | Accueil → *Description pour Google* | image par défaut (`public/images/og-default.jpg`) |
+| Pages | Pages → *Description pour Google* | 1re photo de la page |
+| Catégories | Catégories → *Description* | vignette du produit le plus récent |
+| Collections | *Description*, sinon générée (nombre et noms des produits) | 1re image de la collection |
+| Produits | accroche + nom + choix et prix (toujours unique) | 1re image du produit |
+
+Pour soigner une description de produit, il suffit d'écrire une accroche plus précise.
+
 ## Garde-fous
 
 `pnpm test` (lancé en CI sur chaque commit) vérifie : images présentes, catégories et

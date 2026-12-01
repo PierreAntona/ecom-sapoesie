@@ -4,14 +4,16 @@ import { ProductGrid } from "@/components/product/product-card";
 import { ShopNav } from "@/components/product/shop-nav";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { siteConfig } from "@/config/site";
-import { getCategories, getCategory, getCollections, getProductsInCategory } from "@/lib/catalog";
+import { getCategories, getCategory, getCollections, getProductsInCategory, getSettings } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = async () => (await getCategories()).map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/categories/[slug]">): Promise<Metadata> {
-  const category = await getCategory((await params).slug);
-  return { title: category?.title, description: category?.description };
+  const [category, settings] = await Promise.all([getCategory((await params).slug), getSettings()]);
+  if (!category) return {};
+  return pageMetadata({ siteName: settings.name, title: category.title, description: category.description, path: siteConfig.routes.category(category.slug), image: category.cover });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/categories/[slug]">) {

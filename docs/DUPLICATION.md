@@ -20,6 +20,8 @@ pnpm install
 | `src/app/theme.css` | couleurs (revérifier les contrastes indiqués), rayons |
 | `src/app/fonts.ts` | polices Google (garder les noms de variables CSS) |
 | `src/assets/` | logos (header, footer) |
+| `src/app/favicon.ico`, `icon.png`, `apple-icon.png` | icônes d'onglet et d'écran d'accueil (monogramme sur fond de la marque) |
+| `public/images/og-default.jpg` | image de partage par défaut (1200×630) sur les réseaux sociaux |
 | `content/`, `public/images/` | le contenu : à vider puis remplir via `/keystatic` |
 | `keystatic.config.tsx` | nom affiché dans l'admin (`ui.brand.name`) |
 

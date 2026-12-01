@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { ProductGrid } from "@/components/product/product-card";
 import { ShopNav } from "@/components/product/shop-nav";
-import { getCategories, getProducts } from "@/lib/catalog";
+import { getCategories, getProducts, getSettings } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Ma boutique",
-  description: "Toutes les créations SaPoésie : illustrations chrétiennes, stickers, marque-pages, coloriages et livres.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return pageMetadata({
+    siteName: settings.name,
+    title: "Ma boutique",
+    description: `Toutes les créations ${settings.name} : illustrations chrétiennes, stickers, marque-pages, coloriages et livres, faits main avec amour.`,
+    path: "/products",
+  });
+}
 
 export default async function ShopPage() {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);

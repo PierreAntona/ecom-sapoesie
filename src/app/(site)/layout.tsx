@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/config/site";
 import { getSettings } from "@/lib/catalog";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -9,9 +10,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return {
     metadataBase: new URL(siteConfig.url),
-    title: { default: settings.name, template: `${settings.name} | %s` },
+    // Nom de la page d'abord (plus lisible dans Google et les onglets)
+    title: { default: settings.name, template: `%s | ${settings.name}` },
     description: settings.description,
-    openGraph: { siteName: settings.name, locale: siteConfig.locale.replace("-", "_"), type: "website" },
+    openGraph: {
+      siteName: settings.name,
+      locale: siteConfig.locale.replace("-", "_"),
+      type: "website",
+      images: [{ url: DEFAULT_SHARE_IMAGE.src, alt: DEFAULT_SHARE_IMAGE.alt }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

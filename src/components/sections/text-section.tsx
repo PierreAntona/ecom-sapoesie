@@ -11,7 +11,7 @@ export function TextSection({ section, as }: { section: TextData; as: HeadingTag
     return (
       <section className="container-site grid gap-6 py-12 md:grid-cols-12 md:gap-12 md:py-20">
         <div className="md:col-span-4">
-          <div className="md:sticky md:top-32">
+          <div className="md:sticky md:top-[calc(var(--header-height)+1.5rem)]">
             <Eyebrow className="mb-4">{section.eyebrow}</Eyebrow>
             {section.title && (
               <SectionTitle as={as} className={titleSize}>
@@ -74,7 +74,7 @@ function Toc({ headings }: { headings: { text: string; id: string }[] }) {
         </nav>
       </details>
       <nav aria-label="Sommaire" className="hidden lg:block">
-        <div className="sticky top-32">{list}</div>
+        <div className="sticky top-[calc(var(--header-height)+1.5rem)]">{list}</div>
       </nav>
     </>
   );

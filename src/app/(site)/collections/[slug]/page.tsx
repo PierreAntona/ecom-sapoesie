@@ -4,14 +4,24 @@ import { ProductGrid } from "@/components/product/product-card";
 import { ShopNav } from "@/components/product/shop-nav";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { siteConfig } from "@/config/site";
-import { getCategories, getCategory, getCollection, getCollections, getProductsInCategory, getProductsInCollection } from "@/lib/catalog";
+import { getCategories, getCategory, getCollection, getCollections, getProductsInCategory, getProductsInCollection, getSettings } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = async () => (await getCollections()).map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
-  const collection = await getCollection((await params).slug);
-  return { title: collection?.title, description: collection?.description || undefined };
+  const { slug } = await params;
+  const [collection, products, settings] = await Promise.all([getCollection(slug), getProductsInCollection(slug), getSettings()]);
+  if (!collection) return {};
+  // Pas de description saisie : on en compose une à partir des produits
+  const description =
+    collection.description ||
+    `Collection « ${collection.title} » : ${products.length} création${products.length > 1 ? "s" : ""} ${settings.name}, dont ${products
+      .slice(0, 3)
+      .map((p) => p.title)
+      .join(", ")}.`;
+  return pageMetadata({ siteName: settings.name, title: collection.title, description, path: siteConfig.routes.collection(slug), image: products[0]?.images[0] });
 }
 
 export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {

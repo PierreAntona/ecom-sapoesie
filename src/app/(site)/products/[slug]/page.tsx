@@ -6,20 +6,23 @@ import { ProductGallery } from "@/components/product/product-gallery";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { MarkdownText } from "@/components/ui/markdown";
 import { siteConfig } from "@/config/site";
-import { getCategory, getCollection, getProduct, getProducts, getProductsInCollection } from "@/lib/catalog";
+import { getCategory, getCollection, getProduct, getProducts, getProductsInCollection, getSettings } from "@/lib/catalog";
+import { pageMetadata, productDescription } from "@/lib/seo";
 import type { Product } from "@/lib/types";
 
 export const dynamicParams = false;
 export const generateStaticParams = async () => (await getProducts()).map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
-  const product = await getProduct((await params).slug);
+  const [product, settings] = await Promise.all([getProduct((await params).slug), getSettings()]);
   if (!product) return {};
-  return {
+  return pageMetadata({
+    siteName: settings.name,
     title: product.title,
-    description: product.excerpt,
-    openGraph: { images: product.images[0] ? [{ url: product.images[0].src, alt: product.images[0].alt }] : undefined },
-  };
+    description: productDescription(product),
+    path: siteConfig.routes.product(product.slug),
+    image: product.images[0],
+  });
 }
 
 /** Données structurées Google (résultats enrichis produit). */
@@ -29,7 +32,7 @@ function ProductJsonLd({ product }: { product: Product }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.excerpt,
+    description: productDescription(product),
     image: product.images.map((i) => encodeURI(`${siteConfig.url}${i.src}`)),
     offers: {
       "@type": "AggregateOffer",
@@ -69,7 +72,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ]}
         />
         <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
-          <div className="md:sticky md:top-32 md:self-start">
+          <div className="md:sticky md:top-[calc(var(--header-height)+1.5rem)] md:self-start">
             <ProductGallery images={product.images} />
           </div>
           <div className="space-y-8">
