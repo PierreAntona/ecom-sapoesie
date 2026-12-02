@@ -8,8 +8,8 @@ réglages de services, à faire dans cet ordre.
 - [x] **Tarifs de livraison** : validés (Lettre suivie 4,50 €, Colissimo 7,90 € offert dès 60 €).
 - [x] **Dans tes parvis** : inversion corrigée (A4 12,50 €, A3 18,50 €).
 - [x] **Le courrier suspendu** : prix de la description (Solo 12,50 €, Duo 20 €, tarifs France).
-- [ ] **Catégorie « Coloriages »** : créée lors de la migration, à valider.
-- [ ] **Mentions légales** : relecture par Sasa (éditrice, adresse, hébergeur).
+- [x] **Catégorie « Coloriages »** : créée lors de la migration, à valider.
+- [x] **Mentions légales** : relecture par Sasa (éditrice, adresse, hébergeur).
 - [ ] *(Optionnel)* descriptions des images produits, plus précises que « … — visuel 2 ».
 
 ## 2. Stripe (mode **live**)
@@ -24,7 +24,7 @@ réglages de services, à faire dans cet ordre.
 
 ## 3. Resend (emails de commande)
 
-- [ ] Domaine `sapoesie.fr` ajouté et vérifié (enregistrements DNS chez le registrar).
+- [x] Domaine `sapoesie.fr` ajouté et vérifié (enregistrements DNS chez le registrar).
 
 ## 4. Admin en production (Keystatic + GitHub)
 

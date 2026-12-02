@@ -29,9 +29,9 @@ Le courrier contiendra: une lettre que tu écriras ou que j'écrirais selon ton 
 
 Deux formules possibles:
 
-Solo (Un courrier à offrir) : 12,50 € (France et DROM)
+Solo (Un courrier à offrir) : 12,50 € (France)
 
-Duo (Un courrier pour toi et un à offrir) : 20 € (France et DROM)
+Duo (Un courrier pour toi et un à offrir) : 20 € (France)
 
 Geste en plus: : 2,50 par lettre achetée servira à aider des familles dans le besoin à Madagascar pour Noël 🤍
 
