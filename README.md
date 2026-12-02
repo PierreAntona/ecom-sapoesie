@@ -9,6 +9,7 @@ CMS hébergé, pas de backend à faire tourner.
 - 🏗️ [Architecture](docs/ARCHITECTURE.md)
 - ✏️ [Modifier le contenu](docs/CONTENU.md) : produits, pages, prix, livraison
 - 🧬 [Dupliquer pour une autre boutique](docs/DUPLICATION.md)
+- 🚀 [Mise en production : liste à cocher](docs/MISE-EN-PRODUCTION.md)
 
 ## Démarrer
 

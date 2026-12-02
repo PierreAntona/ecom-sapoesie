@@ -17,14 +17,14 @@ variants:
     price: 8.5
     available: true
     shippingNote: Expédition sous 7 à 10 jours
-  - label: A3
+  - label: A4
     price: 12.5
     available: true
-    shippingNote: Expédition sous 15 à 20 jours
-  - label: A4
+    shippingNote: Expédition sous 7 à 10 jours
+  - label: A3
     price: 18.5
     available: true
-    shippingNote: Expédition sous 7 à 10 jours
+    shippingNote: Expédition sous 15 à 20 jours
 details:
   - title: Caractéristiques
     body: |-

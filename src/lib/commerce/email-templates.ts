@@ -122,7 +122,7 @@ export function customerConfirmationEmail(o: OrderSummary, ctx: EmailContext) {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.cream};border-radius:14px;">
                 <tr><td style="padding:20px;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.ink};">
                   <div style="font-family:${SERIF};font-size:18px;padding-bottom:6px;">Et maintenant ?</div>
-                  Je prépare ta commande avec soin. Dès qu'elle part, tu reçois un message avec le suivi du colis.
+                  Il ne reste plus qu'à attendre, je prépare ta commande aux petits oignons ✨. Dès qu'elle part, je t'envoie le message avec le suivi du colis.
                   <div style="padding-top:14px;color:${C.muted};">Livraison à :<br><span style="color:${C.ink};">${addressLines(o).map(esc).join("<br>")}</span></div>
                 </td></tr>
               </table>
@@ -161,7 +161,7 @@ export function customerConfirmationEmail(o: OrderSummary, ctx: EmailContext) {
     `Total : ${price(o.totals.total)}`,
     "",
     "ET MAINTENANT ?",
-    "Je prépare ta commande avec soin. Dès qu'elle part, tu reçois un message avec le suivi du colis.",
+    "Il ne reste plus qu'à attendre, je prépare ta commande aux petits oignons ✨. Dès qu'elle part, je t'envoie le message avec le suivi du colis.",
     "",
     "Livraison à :",
     ...addressLines(o),

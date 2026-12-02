@@ -12,11 +12,11 @@ images:
 optionName: Formule
 variants:
   - label: Solo
-    price: 10
+    price: 12.5
     available: true
     shippingNote: Pré-commande · envoi à partir du 10 décembre 2026
   - label: Duo
-    price: 17.5
+    price: 20
     available: true
     shippingNote: Pré-commande · envoi à partir du 10 décembre 2026
 details: []
@@ -29,9 +29,9 @@ Le courrier contiendra: une lettre que tu écriras ou que j'écrirais selon ton 
 
 Deux formules possibles:
 
-Solo (Un courrier à offrir) : 12,50 € (France et DROM) - 14,50 (Europe)
+Solo (Un courrier à offrir) : 12,50 € (France et DROM)
 
-Duo (Un courrier pour toi et un à offrir): 20 €  (France et DROM)   - 22,50 (Europe)
+Duo (Un courrier pour toi et un à offrir) : 20 € (France et DROM)
 
 Geste en plus: : 2,50 par lettre achetée servira à aider des familles dans le besoin à Madagascar pour Noël 🤍
 

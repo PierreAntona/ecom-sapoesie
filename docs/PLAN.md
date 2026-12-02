@@ -48,16 +48,12 @@ devraient tenir dans le crédit inclus (à surveiller dans *Usage* le premier mo
 
 - [ ] **Catégorie « Coloriages »** : créée par moi (les 6 illustrations à colorier n'avaient
       pas de catégorie dans Medusa). 7 stickers sans catégorie ont été rangés dans Stickers.
-- [ ] **Le courrier suspendu** (pré-commande de Noël) : prix Solo/Duo repris de Medusa
-      (10 € / 17,50 €) alors que la description annonce 12,50 € / 20 € et des tarifs Europe
-      différents → à arbitrer. Marqué « frais de port inclus ».
+- [x] **Le courrier suspendu** : prix de la description (Solo 12,50 €, Duo 20 €).
 - [ ] **Textes alternatifs** des images produits : génériques (« Psaume 23 — visuel 2 »),
       à préciser au fil de l'eau dans l'admin.
 
-- [ ] **Tarifs de livraison** réels (admin → Réglages ; actuellement des
-      valeurs d'exemple : Lettre suivie 4,50 €, Colissimo 7,90 €, gratuit dès 60 €).
-- [ ] **« Dans tes parvis »** : A3 à 12,50 € et A4 à 18,50 € dans Medusa, sûrement une
-      inversion (admin → Produits → Dans tes parvis).
+- [x] **Tarifs de livraison** validés par Sasa.
+- [x] **« Dans tes parvis »** : inversion A3/A4 corrigée.
 - [ ] **Mentions légales** : relire (admin → Pages → Mentions légales).
 - [ ] **Pays livrés** : FR, BE, CH, LU, MC par défaut (`src/config/site.ts`).
 - [ ] Textes alternatifs des photos de pages (certaines sont marquées décoratives).
