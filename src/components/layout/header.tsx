@@ -19,7 +19,7 @@ export function Header({ settings }: { settings: Settings }) {
           <MobileMenu links={settings.mainNav} />
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
-            <Image src={logo} alt={`${settings.name} — accueil`} priority className="h-10 w-auto md:h-12" sizes="160px" />
+            <Image src={logo} alt={`${settings.name} — accueil`} loading="eager" className="h-10 w-auto md:h-12" sizes="160px" />
           </Link>
 
           <nav aria-label="Menu principal" className="hidden md:block">

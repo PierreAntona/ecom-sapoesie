@@ -21,7 +21,7 @@ export function SectionRenderer({ sections }: { sections: Section[] }) {
         const key = `${section.type}-${i}`;
         switch (section.type) {
           case "hero":
-            return <HeroSection key={key} section={section} as={as} priority={i === 0} />;
+            return <HeroSection key={key} section={section} as={as} preload={i === 0} />;
           case "textImage":
             return <TextImageSection key={key} section={section} as={as} />;
           case "text":
