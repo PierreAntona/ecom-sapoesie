@@ -37,6 +37,8 @@ réglages de services, à faire dans cet ordre.
 
 - [ ] Équipe passée en **Pro** (usage commercial).
 - [ ] Fusion de `refonte-boutique` dans `main` (= déploiement de production).
+- [ ] Projet → **Analytics** et **Speed Insights** : cliquer *Enable* (le code est déjà
+      en place, rien n'est envoyé tant que ce n'est pas activé). Sans cookie : pas de bandeau.
 - [ ] Variables d'environnement, **environnement Production** :
 
 | Variable | Valeur |
