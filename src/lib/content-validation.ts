@@ -12,6 +12,12 @@ export function validateContent(c: Content): string[] {
   const dup = (list: string[]) => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
   const reserved = ["products", "categories", "collections", "panier", "commande", "api", "keystatic"];
   const publicFile = (src: string) => existsSync(path.join(process.cwd(), "public", decodeURI(src)));
+  // L'admin (Keystatic) cherche les images d'une fiche dans « <dossier>/<adresse de la fiche>/ » :
+  // rangée ailleurs, une image lui paraît absente et il refuse d'enregistrer la fiche.
+  const inEntryFolder = (where: string, srcs: (string | undefined)[], base: string, slug: string) => {
+    for (const src of srcs)
+      if (src && !src.startsWith(`${base}${slug}/`)) errors.push(`${where} : l'image ${src} doit être rangée dans ${base}${slug}/ (sinon l'admin refuse d'enregistrer)`);
+  };
 
   for (const p of c.pages) if (reserved.includes(p.slug)) errors.push(`Page « ${p.title} » : l'adresse /${p.slug} est réservée`);
 
@@ -21,6 +27,7 @@ export function validateContent(c: Content): string[] {
     const where = `Produit « ${p.slug} »`;
     if (!p.images.length) errors.push(`${where} : aucune image`);
     for (const img of p.images) if (!publicFile(img.src)) errors.push(`${where} : image introuvable ${img.src}`);
+    inEntryFolder(where, p.images.map((i) => i.src), "/images/products/", p.slug);
     if (!p.variants.length) errors.push(`${where} : aucun prix`);
     for (const id of dup(p.variants.map((v) => v.id))) errors.push(`${where} : deux choix portent le même libellé (« ${id} »)`);
     if (p.variants.length > 1 && p.variants.some((v) => !v.label)) errors.push(`${where} : chaque choix doit avoir un libellé`);
@@ -36,6 +43,8 @@ export function validateContent(c: Content): string[] {
     for (const s of page.sections) {
       const imgs = s.type === "hero" || s.type === "textImage" ? [s.image] : s.type === "offers" ? s.items.map((i) => i.image) : [];
       for (const img of imgs) if (!img.src || !publicFile(img.src)) errors.push(`Page « ${page.slug || "accueil"} » : image introuvable ${img.src}`);
+      // L'accueil est une page unique (singleton) : ses images n'ont pas de sous-dossier.
+      if (page !== c.home) inEntryFolder(`Page « ${page.slug} »`, imgs.map((i) => i.src), "/images/pages/", page.slug);
     }
 
   if (!c.settings.shippingRates.length) errors.push("Réglages : au moins un tarif de livraison");

@@ -66,8 +66,10 @@ export const useCart = create<CartState>()(
           };
         }),
       clear: () => set({ lines: [] }),
-      open: () => set({ isOpen: true }),
-      close: () => set({ isOpen: false }),
+      // Vidée à l'ouverture et à la fermeture : sinon l'ancien message serait relu
+      // par la zone d'annonce qui redevient active (cf. CartDrawer / CartAnnouncer).
+      open: () => set({ isOpen: true, announcement: "" }),
+      close: () => set({ isOpen: false, announcement: "" }),
     }),
     {
       name: "cart",

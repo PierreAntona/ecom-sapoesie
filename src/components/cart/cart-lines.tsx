@@ -27,7 +27,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <ul className="divide-border -mx-1 flex-1 divide-y overflow-y-auto px-1" aria-label="Articles du panier">
+      <ul className="divide-border -mx-1 flex-1 divide-y overflow-y-auto overscroll-y-contain px-1" aria-label="Articles du panier">
         {lines.map((l) => {
           const name = l.variantLabel ? `${l.title} (${l.variantLabel})` : l.title;
           return (
@@ -50,7 +50,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
                   <div role="group" aria-label={`Quantité : ${name}`} className="border-control-border flex items-center rounded-full border">
                     <button
                       type="button"
-                      className="grid size-10 place-items-center rounded-full disabled:opacity-40"
+                      className="grid size-11 place-items-center rounded-full disabled:opacity-40"
                       onClick={() => setQuantity(l.slug, l.variantId, l.quantity - 1)}
                       disabled={l.quantity <= 1}
                     >
@@ -63,7 +63,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
                     </output>
                     <button
                       type="button"
-                      className="grid size-10 place-items-center rounded-full disabled:opacity-40"
+                      className="grid size-11 place-items-center rounded-full disabled:opacity-40"
                       onClick={() => setQuantity(l.slug, l.variantId, l.quantity + 1)}
                       disabled={l.quantity >= MAX}
                     >

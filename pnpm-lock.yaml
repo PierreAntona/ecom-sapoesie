@@ -4,13 +4,21 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@keystatic/core@0.6.10':
+    hash: pt2lw5lt7cqqvn7vslrfthwx3m
+    path: patches/@keystatic__core@0.6.10.patch
+
 dependencies:
   '@keystatic/core':
     specifier: 0.6.10
-    version: 0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
+    version: 0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
   '@keystatic/next':
     specifier: 5.0.5
     version: 5.0.5(@keystatic/core@0.6.10)(next@16.4.6)(react-dom@19.3.1)(react@19.3.1)
+  '@oddbird/popover-polyfill':
+    specifier: 0.7.3
+    version: 0.7.3
   '@vercel/analytics':
     specifier: 2.0.1
     version: 2.0.1(next@16.4.6)(react@19.3.1)
@@ -795,7 +803,7 @@ packages:
       react-stately: 3.48.0(react@19.3.1)
     dev: false
 
-  /@keystatic/core@0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1):
+  /@keystatic/core@0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1):
     resolution: {integrity: sha512-9gpW/Ke8+NgSZs6N56tlCuCbUT0orRpP2ZuERah45eBUpBiJI6qB7gezOqLiIKro2Zh7jZyTVCY9bY+CXSsJsw==}
     peerDependencies:
       '@keystar/ui': ~0.10.1
@@ -871,6 +879,7 @@ packages:
     transitivePeerDependencies:
       - supports-color
     dev: false
+    patched: true
 
   /@keystatic/next@5.0.5(@keystatic/core@0.6.10)(next@16.4.6)(react-dom@19.3.1)(react@19.3.1):
     resolution: {integrity: sha512-TgqBD0VHQACvvJ6iymN3kFO1nLntzfzSKzUmFwKxw36gJmW63WAd+GtUhIaevHd2BNJQyCjCc4ESsPxMacP34g==}
@@ -881,7 +890,7 @@ packages:
       react-dom: ^18.2.0 || ^19.0.0
     dependencies:
       '@babel/runtime': 7.29.15
-      '@keystatic/core': 0.6.10(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
+      '@keystatic/core': 0.6.10(patch_hash=pt2lw5lt7cqqvn7vslrfthwx3m)(@keystar/ui@0.10.1)(react-aria@3.50.0)(react-dom@19.3.1)(react-stately@3.48.0)(react@19.3.1)
       '@types/react': 19.3.3
       chokidar: 3.6.0
       next: 16.4.6(@babel/core@7.29.13)(@types/node@24.19.4)(react-dom@19.3.1)(react@19.3.1)
@@ -1018,6 +1027,10 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
     dev: true
+
+  /@oddbird/popover-polyfill@0.7.3:
+    resolution: {integrity: sha512-uOY7RLqS1M12u+EzZHQ8vPSh3NjwDlb4qwJ1WDzQ0inZ14+47Vv0NNs+1Lh4PtX1nLiiCbfJyIxPRHsgBTvhvg==}
+    dev: false
 
   /@oxc-project/types@0.160.0:
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}

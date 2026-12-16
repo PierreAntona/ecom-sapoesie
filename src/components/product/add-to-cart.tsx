@@ -38,11 +38,12 @@ export function AddToCart({ slug, title, imageSrc, optionName, variants }: Props
           <legend className="mb-3 text-sm font-medium">
             {optionName} : <span className="font-normal">{variant?.label}</span>
           </legend>
+          {/* Contrastes élevés (Windows) : le fond du choix coché disparaît, il est alors souligné */}
           <div className="flex flex-wrap gap-2">
             {variants.map((v) => (
               <label
                 key={v.id}
-                className="border-control-border has-checked:bg-accent has-checked:text-accent-foreground has-checked:border-accent has-focus-visible:outline-accent flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-full border px-5 text-sm transition-colors has-disabled:cursor-not-allowed has-disabled:line-through has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+                className="border-control-border has-checked:bg-accent has-checked:text-accent-foreground has-checked:border-accent forced-colors:has-checked:underline forced-colors:has-checked:decoration-2 underline-offset-4 has-focus-visible:outline-accent flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-full border px-5 text-sm transition-colors has-disabled:cursor-not-allowed has-disabled:line-through has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
               >
                 <input
                   type="radio"

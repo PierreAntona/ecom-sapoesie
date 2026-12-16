@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { ImageRef } from "@/lib/types";
+import { imagePriority } from "../ui/image-priority";
 
 /** Galerie produit : grande image + vignettes (boutons avec aria-pressed). */
 export function ProductGallery({ images }: { images: ImageRef[] }) {
@@ -19,7 +20,7 @@ export function ProductGallery({ images }: { images: ImageRef[] }) {
           src={current.src}
           alt={current.alt}
           fill
-          preload={index === 0}
+          {...imagePriority(index === 0)}
           sizes="(min-width: 768px) 50vw, 100vw"
           className="object-contain"
         />
