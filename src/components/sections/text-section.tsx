@@ -68,7 +68,7 @@ function Toc({ headings }: { headings: { text: string; id: string }[] }) {
   return (
     <>
       <details className="border-control-border rounded-card border px-4 py-3 lg:hidden">
-        <summary className="min-h-8 cursor-pointer font-medium">Sommaire</summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-medium">Sommaire</summary>
         <nav aria-label="Sommaire" className="mt-3">
           {list}
         </nav>

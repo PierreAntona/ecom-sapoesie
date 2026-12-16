@@ -18,9 +18,19 @@
       scroll-behavior: smooth;
     }
   }
-  /* Panier ouvert : on bloque le défilement de la page derrière */
-  html:has(dialog[open]) {
+  /*
+   * Panier ouvert : le défilement (molette, doigt) sur le panneau ou sur le fond
+   * ne fait pas défiler la page derrière. Pas d'overflow: hidden sur <html> :
+   * il retire la barre de défilement (la page se décale) et casse le header collant.
+   * Amélioration progressive : Safari ne l'applique pas encore quand rien ne
+   * déborde (la page derrière reste inerte de toute façon).
+   */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
     overflow: hidden;
+    overscroll-behavior: contain;
   }
   h1,
   h2,
@@ -106,12 +116,106 @@
     translate: 0 1.5rem;
   }
 }
-@supports (animation-timeline: view()) {
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/*
+ * ─── Éléments du « top layer » (panier, menu mobile) ─────────
+ * Transitions d'entrée (@starting-style) et de sortie (overlay + display en
+ * allow-discrete). Là où la sortie n'est pas animée nativement (Firefox,
+ * Safari), le script pose [data-closing] le temps de la jouer (ui/top-layer.ts).
+ * Mouvement seulement sans « réduire les animations » ; sinon, simple fondu.
+ */
+
+/* Avant le chargement du polyfill popover (navigateurs anciens) : rien ne s'affiche */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Panneau latéral (panier) : glisse depuis le bord droit */
+.drawer {
+  opacity: 0;
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  transition-behavior: allow-discrete;
+}
+.drawer::backdrop {
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.35s;
+  transition-behavior: allow-discrete;
+}
+.drawer[open]:where(:not([data-closing])) {
+  opacity: 1;
+  translate: 0 0;
+}
+.drawer[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+}
+@starting-style {
+  .drawer[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+  .drawer[open]:where(:not([data-closing]))::backdrop {
+    background-color: transparent;
+  }
+}
+
+/* Menu mobile (popover) : pleine largeur, juste sous le header collant */
+.menu-popover {
+  inset: auto 0;
+  /* Repli sans anchor positioning (le script le recale), puis position exacte.
+     position-anchor (ancre par défaut) : seule à être suivie quand la page défile */
+  top: var(--header-height);
+  position-anchor: --site-header;
+  top: anchor(bottom);
+  width: auto;
+  max-width: none;
+  max-height: calc(100dvh - var(--header-height));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.menu-popover:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .menu-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer {
+    translate: 100% 0;
+  }
+  .menu-popover {
+    translate: 0 -0.5rem;
+  }
+  @starting-style {
+    .drawer[open]:where(:not([data-closing])) {
+      translate: 100% 0;
+    }
+    .menu-popover:is(:popover-open, .\:popover-open) {
+      translate: 0 -0.5rem;
     }
   }
 }

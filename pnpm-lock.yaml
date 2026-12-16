@@ -16,6 +16,9 @@ dependencies:
   '@keystatic/next':
     specifier: 5.0.5
     version: 5.0.5(@keystatic/core@0.6.10)(next@16.4.6)(react-dom@19.3.1)(react@19.3.1)
+  '@oddbird/popover-polyfill':
+    specifier: 0.7.3
+    version: 0.7.3
   '@vercel/analytics':
     specifier: 2.0.1
     version: 2.0.1(next@16.4.6)(react@19.3.1)
@@ -1024,6 +1027,10 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
     dev: true
+
+  /@oddbird/popover-polyfill@0.7.3:
+    resolution: {integrity: sha512-uOY7RLqS1M12u+EzZHQ8vPSh3NjwDlb4qwJ1WDzQ0inZ14+47Vv0NNs+1Lh4PtX1nLiiCbfJyIxPRHsgBTvhvg==}
+    dev: false
 
   /@oxc-project/types@0.160.0:
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}

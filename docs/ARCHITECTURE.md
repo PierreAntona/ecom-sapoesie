@@ -70,7 +70,8 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 
 - Toutes les pages sont générées au build ; `dynamicParams = false` → vraies 404.
 - `/keystatic` et `/api/*` sont les seules routes dynamiques.
-- Images servies par `next/image` (AVIF/WebP à la bonne taille).
+- Images servies par `next/image` (AVIF/WebP à la bonne taille). L'image principale de la page
+  (1er bandeau, 1re photo d'une fiche) passe par `imagePriority` : `fetchPriority="high"`.
 
 ## Admin Keystatic : deux particularités
 
@@ -91,15 +92,17 @@ système d'édition (autre CMS, base de données…) ne demanderait de réécrir
 | Sujet | Mise en œuvre |
 | --- | --- |
 | Clavier | lien « Aller au contenu », focus visible, ordre logique |
-| Panier | `<dialog>` natif modal : focus piégé, Échap, focus rendu |
+| Panier | `<dialog>` natif modal : focus piégé, Échap ou clic sur le fond (`closedby`), focus rendu ; ses annonces sont faites dans le panneau (le reste de la page est inerte) |
 | Annonces | `role="status"` : ajout au panier, prix mis à jour, quantités |
-| Menu mobile | `aria-expanded`/`aria-controls`, Échap |
+| Menu mobile | popover natif (`popovertarget`) : Échap, clic à côté, focus rendu ; polyfill chargé seulement si l'API manque |
 | Formulaires | choix = vrais boutons radio dans `fieldset`/`legend` |
 | Structure | un seul `h1`, niveaux sans saut, landmarks |
 | Navigation | `aria-current` (menu, fil d'Ariane, catégories, collections) |
 | Images | textes alternatifs saisis dans l'admin ; décor en `aria-hidden` |
 | Contrastes | texte ≥ 4,5:1, bordures de contrôles ≥ 3:1 (`theme.css`) |
 | Mouvement | `prefers-reduced-motion` respecté, pas d'autoplay |
+| Contrastes élevés | choix coché / catégorie active soulignés (le fond disparaît en `forced-colors`) |
+| Cibles | ≥ 44 px (`min-h-11`, `size-11`) |
 
 Responsive vérifié à 320, 390, 768 et 1440 px.
 

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { Category, Collection } from "@/lib/types";
 
+// Contrastes élevés (Windows) : le fond de la pastille active disparaît, elle est alors soulignée
 const chip = (active: boolean) =>
   `flex min-h-11 items-center rounded-full border px-4 transition-colors ${
-    active ? "bg-accent text-accent-foreground border-accent" : "border-control-border hover:border-accent"
+    active ? "bg-accent text-accent-foreground border-accent forced-colors:underline forced-colors:decoration-2 underline-offset-4" : "border-control-border hover:border-accent"
   }`;
 
 /**

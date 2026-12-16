@@ -1,8 +1,9 @@
 import Image from "next/image";
 import type { HeroSection as HeroData } from "@/lib/types";
+import { imagePriority } from "../ui/image-priority";
 import { Cta, Eyebrow, type HeadingTag, SectionTitle } from "./shared";
 
-export function HeroSection({ section, as, preload }: { section: HeroData; as: HeadingTag; preload: boolean }) {
+export function HeroSection({ section, as, priority }: { section: HeroData; as: HeadingTag; priority: boolean }) {
   // Grand titre centré puis photo panoramique
   if (section.variant === "editorial") {
     return (
@@ -21,7 +22,7 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
         </div>
         <div className="container-site mt-10 md:mt-16">
           <div className="rounded-card relative aspect-[4/5] overflow-hidden sm:aspect-[3/2] lg:aspect-[21/9]">
-            <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+            <Image src={section.image.src} alt={section.image.alt} fill {...imagePriority(priority)} sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -50,7 +51,7 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
             <div aria-hidden className="arch border-accent/25 absolute inset-0 translate-x-4 -translate-y-4 border md:translate-x-6 md:-translate-y-6" />
             <div aria-hidden className="bg-highlight/60 absolute -bottom-6 -left-6 size-28 rounded-full blur-2xl md:size-40" />
             <div className="arch relative aspect-[4/5]">
-              <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
+              <Image src={section.image.src} alt={section.image.alt} fill {...imagePriority(priority)} sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -69,7 +70,7 @@ export function HeroSection({ section, as, preload }: { section: HeroData; as: H
         <Cta link={section.cta} />
       </div>
       <div className="rounded-card relative aspect-[4/5] overflow-hidden">
-        <Image src={section.image.src} alt={section.image.alt} fill preload={preload} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src={section.image.src} alt={section.image.alt} fill {...imagePriority(priority)} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
     </section>
   );

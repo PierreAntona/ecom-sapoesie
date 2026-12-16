@@ -13,7 +13,8 @@ export function Header({ settings }: { settings: Settings }) {
     <>
       {/* Le bandeau défile avec la page ; seul le menu reste fixé en haut */}
       {settings.announcement && <AnnouncementBar message={settings.announcement} />}
-      <header id="site-header" className="bg-background/95 border-border sticky top-0 z-40 border-b backdrop-blur supports-[backdrop-filter]:bg-background/85">
+      {/* anchor-name : repère qui place le menu mobile (popover) juste sous le header */}
+      <header id="site-header" className="bg-background/95 border-border sticky top-0 z-40 border-b [anchor-name:--site-header] backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <HeaderHeight targetId="site-header" />
         <div className="container-site relative flex h-16 items-center justify-between gap-4 md:h-20">
           <MobileMenu links={settings.mainNav} />
