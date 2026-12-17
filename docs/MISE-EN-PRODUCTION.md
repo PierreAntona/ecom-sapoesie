@@ -31,6 +31,8 @@ réglages de services, à faire dans cet ordre.
 - [ ] Compte GitHub pour Sasa, ajoutée comme collaboratrice du repo.
 - [ ] App GitHub Keystatic créée (procédure guidée : `docs/CONTENU.md`), avec l'URL de
       production autorisée (`https://www.sapoesie.fr`).
+- [x] Repo passé en **public** : Vercel déploie alors les commits de la responsable sans
+      siège payant (voir `docs/CONTENU.md`).
 - [ ] Sans ces variables, `/keystatic` est volontairement désactivé en production (404).
 
 ## 5. Vercel

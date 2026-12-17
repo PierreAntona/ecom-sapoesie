@@ -87,6 +87,9 @@ const nextConfig: NextConfig = {
   headers,
   // Plusieurs layouts racine (boutique + admin) → 404 globale dédiée
   experimental: { globalNotFound: true },
+  // En mode GitHub, l'admin Keystatic redirige localhost vers 127.0.0.1 (adresse de
+  // retour OAuth de l'app GitHub) : sans ça, Next bloque ses ressources de dev.
+  allowedDevOrigins: ["127.0.0.1"],
   // Ces routes lisent content/ à l'exécution (prix au paiement, réglages pour
   // les emails) : on embarque explicitement ces fichiers dans leurs fonctions.
   outputFileTracingIncludes: {

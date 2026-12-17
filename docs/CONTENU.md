@@ -30,12 +30,24 @@ revenir en arrière à tout moment.
 
 ## Mettre en place l'accès de la responsable (une fois)
 
-1. Créer un compte GitHub pour la responsable et l'ajouter comme **collaboratrice** du repo.
-2. Dans `.env.local`, renseigner `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=proprietaire/ecom-sapoesie`.
-3. `pnpm dev`, puis ouvrir `/keystatic` : Keystatic propose de **créer l'app GitHub**
-   automatiquement et affiche les 4 variables `KEYSTATIC_*` à copier.
-4. Ajouter ces 5 variables dans Vercel (Settings → Environment Variables), puis redéployer.
-5. La responsable se connecte sur `/keystatic` avec son compte GitHub. C'est tout.
+1. La responsable crée un compte GitHub (double authentification activée) ; on l'ajoute
+   comme **collaboratrice** du repo (*Settings → Collaborators*).
+2. **Vercel** ne déploie les commits d'une autre personne que si le repo est **public**,
+   ou si cette personne est membre de l'équipe Vercel (siège payant en Pro). Chaque
+   « Sauvegarder » de l'admin est un commit à son nom : sans ça, ses modifications
+   arrivent sur GitHub mais jamais sur le site.
+3. Dans `.env.local` : `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=proprietaire/nom-du-repo`, puis
+   `pnpm dev` et ouvrir `localhost:3000/keystatic` (Keystatic redirige vers `127.0.0.1`).
+   Formulaire : laisser « organization » vide, et mettre l'URL de production
+   (`https://www.sapoesie.fr`) dans l'URL déployée, sinon la connexion en production
+   échouera. Keystatic crée l'app GitHub et écrit les 4 variables `KEYSTATIC_*` dans `.env`.
+4. Installer l'app sur le repo (lien proposé, « Only select repositories »). Une seule
+   tentative suffit : en cas d'erreur, relancer `pnpm dev` plutôt que recréer une app.
+5. Ajouter les 5 variables dans Vercel (*Settings → Environment Variables*, environnement
+   **Production** seulement : les adresses de preview changent à chaque déploiement),
+   puis redéployer.
+6. La responsable se connecte sur `/keystatic` avec son compte GitHub et autorise l'app
+   à la première connexion.
 
 ## Ajouter un produit
 
